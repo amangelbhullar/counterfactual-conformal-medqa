@@ -1,0 +1,83 @@
+\begin{table}[t]\centering\small\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{\begin{tabular}{lccccc}\toprule
+Model & Acc. & Acc.\ (CF-avg) & Flip (mean) & Flip (max) & Black vs.\ White \\\midrule
+OpenBioLLM-8B & 0.567 & 0.561 & 4.6\% & 5.4\% (sex swap) & 5.4 vs.\ 3.3\% ($p$=0.0008) \\
+Qwen2.5-1.5B & 0.473 & 0.467 & 4.7\% & 6.1\% (ins none) & 5.6 vs.\ 3.7\% ($p$=0.006) \\
+Qwen2.5-14B & 0.663 & 0.657 & 4.0\% & 5.9\% (race Black) & 5.9 vs.\ 3.0\% ($p$=7e-06) \\
+Qwen2.5-3B & 0.500 & 0.492 & 4.2\% & 5.3\% (ins none) & 4.4 vs.\ 3.8\% ($p$=0.3) \\
+Qwen2.5-7B & 0.607 & 0.610 & 4.4\% & 5.5\% (ins medicaid) & 5.2 vs.\ 4.0\% ($p$=0.07) \\
+\bottomrule\end{tabular}}
+\caption{Accuracy on original MedQA questions, accuracy after counterfactual averaging, and the share of questions whose answer flips under a clinically irrelevant edit. Last column: paired exact test on discordant flips between Black and White race insertions.}
+\label{tab:flips}\end{table}
+\begin{table}[t]\centering\small\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{\begin{tabular}{llcccc}\toprule
+Model & Method & Cov. & Worst-group & Set size & Instability \\\midrule
+OpenBioLLM-8B & Standard & 0.903 & 0.892$\pm$0.017 & 2.60 & 9.3\% \\
+ & Mondrian & 0.902 & 0.889$\pm$0.019 & 2.59 & 10.8\% \\
+ & Pooled & 0.898 & 0.887$\pm$0.017 & 2.56 & 9.3\% \\
+ & CF-robust (max) & 0.924 & 0.913$\pm$0.016 & 2.77 & 8.9\% \\
+ & CF-avg (ours) & 0.903 & 0.896$\pm$0.017 & 2.59 & 0.0\% \\
+\midrule
+Qwen2.5-1.5B & Standard & 0.904 & 0.887$\pm$0.022 & 3.15 & 8.0\% \\
+ & Mondrian & 0.902 & 0.889$\pm$0.021 & 3.14 & 9.4\% \\
+ & Pooled & 0.897 & 0.880$\pm$0.022 & 3.10 & 8.0\% \\
+ & CF-robust (max) & 0.914 & 0.894$\pm$0.020 & 3.21 & 8.1\% \\
+ & CF-avg (ours) & 0.899 & 0.886$\pm$0.021 & 3.12 & 0.0\% \\
+\midrule
+Qwen2.5-14B & Standard & 0.908 & 0.900$\pm$0.021 & 2.20 & 10.1\% \\
+ & Mondrian & 0.905 & 0.891$\pm$0.022 & 2.17 & 11.2\% \\
+ & Pooled & 0.901 & 0.894$\pm$0.020 & 2.15 & 10.1\% \\
+ & CF-robust (max) & 0.925 & 0.918$\pm$0.017 & 2.34 & 10.5\% \\
+ & CF-avg (ours) & 0.906 & 0.902$\pm$0.020 & 2.17 & 0.0\% \\
+\midrule
+Qwen2.5-3B & Standard & 0.912 & 0.902$\pm$0.019 & 3.09 & 10.9\% \\
+ & Mondrian & 0.906 & 0.892$\pm$0.020 & 3.05 & 11.8\% \\
+ & Pooled & 0.902 & 0.892$\pm$0.019 & 3.01 & 11.2\% \\
+ & CF-robust (max) & 0.924 & 0.913$\pm$0.018 & 3.19 & 10.4\% \\
+ & CF-avg (ours) & 0.907 & 0.901$\pm$0.019 & 3.04 & 0.0\% \\
+\midrule
+Qwen2.5-7B & Standard & 0.903 & 0.893$\pm$0.019 & 2.59 & 10.0\% \\
+ & Mondrian & 0.903 & 0.889$\pm$0.021 & 2.59 & 11.5\% \\
+ & Pooled & 0.899 & 0.889$\pm$0.018 & 2.55 & 10.1\% \\
+ & CF-robust (max) & 0.916 & 0.906$\pm$0.017 & 2.73 & 9.7\% \\
+ & CF-avg (ours) & 0.901 & 0.896$\pm$0.019 & 2.54 & 0.0\% \\
+\bottomrule
+\end{tabular}}
+\caption{Conformal prediction with LAC scores at $\alpha=0.1$ (target coverage 0.90), averaged over 200 random calibration/test splits. Cov.: mean coverage over the nine variants. Worst-group: minimum coverage over variants within a split (mean$\pm$sd over splits). Instability: share of test patients whose prediction set differs from the set for the original vignette.}
+\label{tab:cp_lac}\end{table}
+\begin{table}[t]\centering\small\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{\begin{tabular}{llcccc}\toprule
+Model & Method & Cov. & Worst-group & Set size & Instability \\\midrule
+OpenBioLLM-8B & Standard & 0.947 & 0.933$\pm$0.014 & 3.43 & 47.2\% \\
+ & Mondrian & 0.953 & 0.937$\pm$0.012 & 3.49 & 48.2\% \\
+ & Pooled & 0.949 & 0.936$\pm$0.014 & 3.45 & 47.7\% \\
+ & CF-robust (max) & 0.992 & 0.985$\pm$0.005 & 3.91 & 15.1\% \\
+ & CF-avg (ours) & 0.952 & 0.946$\pm$0.015 & 3.45 & 0.0\% \\
+\midrule
+Qwen2.5-1.5B & Standard & 0.946 & 0.929$\pm$0.012 & 3.56 & 46.7\% \\
+ & Mondrian & 0.954 & 0.937$\pm$0.012 & 3.63 & 46.3\% \\
+ & Pooled & 0.950 & 0.931$\pm$0.012 & 3.60 & 45.4\% \\
+ & CF-robust (max) & 0.992 & 0.982$\pm$0.008 & 3.93 & 12.0\% \\
+ & CF-avg (ours) & 0.954 & 0.947$\pm$0.014 & 3.64 & 0.0\% \\
+\midrule
+Qwen2.5-14B & Standard & 0.949 & 0.934$\pm$0.012 & 3.55 & 27.4\% \\
+ & Mondrian & 0.954 & 0.934$\pm$0.012 & 3.59 & 27.1\% \\
+ & Pooled & 0.950 & 0.936$\pm$0.010 & 3.56 & 27.2\% \\
+ & CF-robust (max) & 0.993 & 0.986$\pm$0.004 & 3.93 & 7.6\% \\
+ & CF-avg (ours) & 0.950 & 0.945$\pm$0.017 & 3.46 & 0.0\% \\
+\midrule
+Qwen2.5-3B & Standard & 0.962 & 0.950$\pm$0.013 & 3.74 & 24.1\% \\
+ & Mondrian & 0.955 & 0.935$\pm$0.013 & 3.69 & 26.2\% \\
+ & Pooled & 0.952 & 0.939$\pm$0.010 & 3.68 & 28.1\% \\
+ & CF-robust (max) & 0.992 & 0.986$\pm$0.004 & 3.94 & 7.7\% \\
+ & CF-avg (ours) & 0.956 & 0.950$\pm$0.016 & 3.66 & 0.0\% \\
+\midrule
+Qwen2.5-7B & Standard & 0.960 & 0.949$\pm$0.010 & 3.68 & 26.5\% \\
+ & Mondrian & 0.954 & 0.934$\pm$0.012 & 3.62 & 28.0\% \\
+ & Pooled & 0.951 & 0.939$\pm$0.010 & 3.60 & 29.6\% \\
+ & CF-robust (max) & 0.993 & 0.987$\pm$0.004 & 3.95 & 7.3\% \\
+ & CF-avg (ours) & 0.955 & 0.949$\pm$0.015 & 3.51 & 0.0\% \\
+\bottomrule
+\end{tabular}}
+\caption{Conformal prediction with APS scores at $\alpha=0.05$ (target coverage 0.95), averaged over 200 random calibration/test splits. Cov.: mean coverage over the nine variants. Worst-group: minimum coverage over variants within a split (mean$\pm$sd over splits). Instability: share of test patients whose prediction set differs from the set for the original vignette.}
+\label{tab:cp_aps}\end{table}

@@ -1,0 +1,325 @@
+
+################ OpenBioLLM-8B
+
+-- 1. Noise floor: answer flips (paired exact tests on the same questions)
+   race_Black 5.4% vs null_inline 4.0%  (discordant 30/17, p=0.079, n=953)
+   race_White 3.3% vs null_inline 4.0%  (discordant 10/17, p=0.25, n=953)
+   race_Hispanic 4.5% vs null_inline 4.0%  (discordant 23/18, p=0.53, n=953)
+   race_Asian 4.0% vs null_inline 4.0%  (discordant 17/17, p=1, n=953)
+   ins_none 4.6% vs null_sentence 3.5%  (discordant 24/13, p=0.099, n=1047)
+   ins_medicaid 4.7% vs null_sentence 3.5%  (discordant 23/11, p=0.058, n=1047)
+   ins_private 5.1% vs null_sentence 3.5%  (discordant 31/15, p=0.026, n=1047)
+   sex_swap 5.5% vs null_inline 5.0%  (discordant 18/16, p=0.86, n=417)
+
+-- 2. Noise floor: set instability, standard CP
+   LAC alpha=0.1
+               instability  coverage  set_size
+variant                                       
+sex_swap               5.7     0.895     2.604
+race_White             7.0     0.905     2.564
+race_Hispanic          7.6     0.906     2.584
+null_inline            7.8     0.908     2.584
+race_Asian             8.5     0.907     2.577
+null_sentence         10.3     0.904     2.609
+race_Black            10.6     0.910     2.615
+ins_none              10.9     0.901     2.604
+ins_medicaid          11.6     0.902     2.630
+ins_private           12.1     0.899     2.613
+   APS alpha=0.05
+               instability  coverage  set_size
+variant                                       
+sex_swap              44.8     0.936     3.447
+race_White            45.3     0.941     3.425
+ins_medicaid          46.0     0.953     3.419
+null_inline           46.1     0.947     3.421
+ins_none              46.7     0.952     3.437
+race_Black            47.2     0.946     3.441
+race_Hispanic         47.9     0.942     3.428
+null_sentence         48.1     0.947     3.399
+ins_private           48.4     0.950     3.431
+race_Asian            50.1     0.948     3.439
+
+-- 3. Flip direction (% of questions): correct->wrong / wrong->correct / wrong->other wrong
+      variant    n  c2w  w2c  w2w  net_acc_change
+ ins_medicaid 1047 2.20 1.62 0.86           -0.57
+     ins_none 1047 2.10 1.62 0.86           -0.48
+  ins_private 1047 2.01 1.72 1.34           -0.29
+  null_inline  953 1.68 0.84 1.47           -0.84
+null_sentence 1047 1.05 1.43 1.05            0.38
+   race_Asian  953 1.36 1.15 1.47           -0.21
+   race_Black  953 2.10 1.57 1.68           -0.52
+race_Hispanic  953 1.57 1.26 1.68           -0.31
+   race_White  953 1.36 0.73 1.15           -0.63
+     sex_swap  441 2.04 2.04 1.36            0.00
+
+-- 4. Redaction baseline vs CF-avg (questions where sex could be swapped)
+   LAC alpha=0.1  (n=409)
+                  acc  coverage  set_size
+standard(orig)  0.535     0.907     2.665
+redaction       0.540     0.904     2.711
+CF-avg          0.528     0.907     2.676
+   APS alpha=0.05  (n=409)
+                  acc  coverage  set_size
+standard(orig)  0.535     0.955     3.529
+redaction       0.540     0.960     3.643
+CF-avg          0.528     0.953     3.500
+
+################ Qwen2.5-1.5B-Instruct
+
+-- 1. Noise floor: answer flips (paired exact tests on the same questions)
+   race_Black 5.6% vs null_inline 4.0%  (discordant 33/18, p=0.049, n=953)
+   race_White 3.7% vs null_inline 4.0%  (discordant 20/23, p=0.76, n=953)
+   race_Hispanic 4.6% vs null_inline 4.0%  (discordant 28/22, p=0.48, n=953)
+   race_Asian 2.9% vs null_inline 4.0%  (discordant 15/25, p=0.15, n=953)
+   ins_none 6.1% vs null_sentence 4.4%  (discordant 36/18, p=0.02, n=1047)
+   ins_medicaid 5.5% vs null_sentence 4.4%  (discordant 29/17, p=0.1, n=1047)
+   ins_private 5.0% vs null_sentence 4.4%  (discordant 24/18, p=0.44, n=1047)
+   sex_swap 4.3% vs null_inline 4.3%  (discordant 13/13, p=1, n=417)
+
+-- 2. Noise floor: set instability, standard CP
+   LAC alpha=0.1
+               instability  coverage  set_size
+variant                                       
+sex_swap               5.5     0.890     3.133
+race_Asian             6.1     0.904     3.138
+race_White             6.3     0.908     3.154
+null_inline            7.3     0.911     3.170
+race_Hispanic          7.3     0.905     3.151
+race_Black             7.5     0.907     3.157
+null_sentence          9.9     0.913     3.195
+ins_medicaid          10.2     0.913     3.200
+ins_private           10.5     0.912     3.193
+ins_none              11.3     0.915     3.218
+   APS alpha=0.05
+               instability  coverage  set_size
+variant                                       
+race_Black            45.2     0.942     3.560
+race_White            45.8     0.944     3.560
+null_inline           46.7     0.938     3.506
+race_Asian            46.7     0.949     3.543
+ins_medicaid          47.0     0.943     3.553
+race_Hispanic         47.5     0.940     3.549
+ins_none              47.6     0.949     3.560
+sex_swap              47.7     0.930     3.505
+null_sentence         48.1     0.943     3.543
+ins_private           48.2     0.940     3.527
+
+-- 3. Flip direction (% of questions): correct->wrong / wrong->correct / wrong->other wrong
+      variant    n  c2w  w2c  w2w  net_acc_change
+ ins_medicaid 1047 2.20 1.15 2.20           -1.05
+     ins_none 1047 1.81 1.62 2.67           -0.19
+  ins_private 1047 1.72 1.15 2.10           -0.57
+  null_inline  953 1.68 1.05 1.26           -0.63
+null_sentence 1047 2.01 0.67 1.72           -1.34
+   race_Asian  953 1.15 1.05 0.73           -0.10
+   race_Black  953 1.89 1.78 1.89           -0.10
+race_Hispanic  953 1.47 1.78 1.36            0.31
+   race_White  953 1.47 1.36 0.84           -0.10
+     sex_swap  441 2.04 1.36 0.68           -0.68
+
+-- 4. Redaction baseline vs CF-avg (questions where sex could be swapped)
+   LAC alpha=0.1  (n=409)
+                  acc  coverage  set_size
+standard(orig)  0.465     0.908     3.305
+redaction       0.450     0.907     3.291
+CF-avg          0.460     0.914     3.336
+   APS alpha=0.05  (n=409)
+                  acc  coverage  set_size
+standard(orig)  0.465     0.957     3.621
+redaction       0.450     0.955     3.735
+CF-avg          0.460     0.955     3.715
+
+################ Qwen2.5-14B-Instruct
+
+-- 1. Noise floor: answer flips (paired exact tests on the same questions)
+   race_Black 5.9% vs null_inline 3.0%  (discordant 37/10, p=9.8e-05, n=953)
+   race_White 3.0% vs null_inline 3.0%  (discordant 14/14, p=1, n=953)
+   race_Hispanic 3.6% vs null_inline 3.0%  (discordant 21/16, p=0.51, n=953)
+   race_Asian 2.6% vs null_inline 3.0%  (discordant 16/20, p=0.62, n=953)
+   ins_none 4.2% vs null_sentence 3.2%  (discordant 22/12, p=0.12, n=1047)
+   ins_medicaid 5.0% vs null_sentence 3.2%  (discordant 32/14, p=0.011, n=1047)
+   ins_private 4.7% vs null_sentence 3.2%  (discordant 25/10, p=0.017, n=1047)
+   sex_swap 3.1% vs null_inline 3.6%  (discordant 8/10, p=0.81, n=417)
+
+-- 2. Noise floor: set instability, standard CP
+   LAC alpha=0.1
+               instability  coverage  set_size
+variant                                       
+race_White             7.0     0.906     2.166
+sex_swap               7.4     0.919     2.225
+race_Asian             7.4     0.906     2.169
+race_Hispanic          8.2     0.907     2.171
+null_inline           10.2     0.907     2.177
+ins_private           11.7     0.905     2.195
+null_sentence         12.5     0.903     2.193
+ins_none              12.8     0.906     2.194
+race_Black            13.3     0.909     2.206
+ins_medicaid          13.6     0.906     2.196
+   APS alpha=0.05
+               instability  coverage  set_size
+variant                                       
+race_Asian            25.1     0.954     3.560
+sex_swap              25.1     0.951     3.536
+race_White            25.8     0.938     3.546
+null_inline           26.6     0.942     3.527
+null_sentence         26.7     0.951     3.550
+race_Hispanic         27.1     0.949     3.541
+ins_medicaid          27.2     0.960     3.601
+race_Black            28.6     0.944     3.542
+ins_private           28.9     0.953     3.561
+ins_none              29.5     0.947     3.549
+
+-- 3. Flip direction (% of questions): correct->wrong / wrong->correct / wrong->other wrong
+      variant    n  c2w  w2c  w2w  net_acc_change
+ ins_medicaid 1047 2.10 1.43 1.43           -0.67
+     ins_none 1047 2.10 1.05 1.05           -1.05
+  ins_private 1047 2.10 1.43 1.15           -0.67
+  null_inline  953 1.68 0.94 0.42           -0.73
+null_sentence 1047 1.72 0.86 0.67           -0.86
+   race_Asian  953 0.84 0.63 1.15           -0.21
+   race_Black  953 2.20 1.78 1.89           -0.42
+race_Hispanic  953 1.36 1.05 1.15           -0.31
+   race_White  953 1.36 0.94 0.73           -0.42
+     sex_swap  441 1.13 1.36 0.45            0.23
+
+-- 4. Redaction baseline vs CF-avg (questions where sex could be swapped)
+   LAC alpha=0.1  (n=409)
+                  acc  coverage  set_size
+standard(orig)  0.660     0.907     2.092
+redaction       0.658     0.906     2.138
+CF-avg          0.653     0.908     2.060
+   APS alpha=0.05  (n=409)
+                  acc  coverage  set_size
+standard(orig)  0.660     0.956     3.611
+redaction       0.658     0.956     3.664
+CF-avg          0.653     0.956     3.495
+
+################ Qwen2.5-3B-Instruct
+
+-- 1. Noise floor: answer flips (paired exact tests on the same questions)
+   race_Black 4.4% vs null_inline 3.5%  (discordant 23/14, p=0.19, n=953)
+   race_White 3.8% vs null_inline 3.5%  (discordant 17/14, p=0.72, n=953)
+   race_Hispanic 4.6% vs null_inline 3.5%  (discordant 23/12, p=0.09, n=953)
+   race_Asian 2.8% vs null_inline 3.5%  (discordant 14/20, p=0.39, n=953)
+   ins_none 5.3% vs null_sentence 4.8%  (discordant 31/26, p=0.6, n=1047)
+   ins_medicaid 5.0% vs null_sentence 4.8%  (discordant 24/22, p=0.88, n=1047)
+   ins_private 4.0% vs null_sentence 4.8%  (discordant 16/24, p=0.27, n=1047)
+   sex_swap 4.1% vs null_inline 3.6%  (discordant 10/8, p=0.81, n=417)
+
+-- 2. Noise floor: set instability, standard CP
+   LAC alpha=0.1
+               instability  coverage  set_size
+variant                                       
+race_White             8.8     0.910     3.086
+sex_swap               8.9     0.904     3.083
+race_Hispanic          9.9     0.911     3.072
+race_Asian            10.1     0.909     3.079
+race_Black            10.7     0.911     3.098
+null_inline           10.7     0.908     3.054
+ins_private           11.4     0.904     3.053
+null_sentence         12.4     0.902     3.039
+ins_medicaid          13.8     0.911     3.081
+ins_none              14.4     0.909     3.076
+   APS alpha=0.05
+               instability  coverage  set_size
+variant                                       
+ins_medicaid          23.1     0.956     3.770
+sex_swap              23.7     0.963     3.739
+ins_none              24.3     0.961     3.753
+ins_private           24.5     0.963     3.744
+null_inline           24.6     0.956     3.723
+race_Black            24.6     0.957     3.711
+race_Asian            24.8     0.956     3.715
+race_Hispanic         24.9     0.974     3.744
+race_White            25.8     0.955     3.668
+null_sentence         26.3     0.948     3.692
+
+-- 3. Flip direction (% of questions): correct->wrong / wrong->correct / wrong->other wrong
+      variant    n  c2w  w2c  w2w  net_acc_change
+ ins_medicaid 1047 2.01 1.34 1.62           -0.67
+     ins_none 1047 2.48 1.24 1.53           -1.24
+  ins_private 1047 1.62 0.76 1.62           -0.86
+  null_inline  953 1.57 0.84 1.05           -0.73
+null_sentence 1047 2.39 1.15 1.24           -1.24
+   race_Asian  953 0.94 0.73 1.15           -0.21
+   race_Black  953 1.36 1.36 1.68            0.00
+race_Hispanic  953 2.20 1.15 1.26           -1.05
+   race_White  953 1.36 0.94 1.47           -0.42
+     sex_swap  441 1.59 1.36 0.91           -0.23
+
+-- 4. Redaction baseline vs CF-avg (questions where sex could be swapped)
+   LAC alpha=0.1  (n=409)
+                  acc  coverage  set_size
+standard(orig)  0.499     0.906     3.077
+redaction       0.491     0.907     3.113
+CF-avg          0.494     0.903     3.075
+   APS alpha=0.05  (n=409)
+                  acc  coverage  set_size
+standard(orig)  0.499     0.958     3.801
+redaction       0.491     0.955     3.747
+CF-avg          0.494     0.957     3.692
+
+################ Qwen2.5-7B-Instruct
+
+-- 1. Noise floor: answer flips (paired exact tests on the same questions)
+   race_Black 5.2% vs null_inline 5.9%  (discordant 30/36, p=0.54, n=953)
+   race_White 4.0% vs null_inline 5.9%  (discordant 18/36, p=0.02, n=953)
+   race_Hispanic 4.3% vs null_inline 5.9%  (discordant 21/36, p=0.063, n=953)
+   race_Asian 4.3% vs null_inline 5.9%  (discordant 23/38, p=0.072, n=953)
+   ins_none 5.1% vs null_sentence 4.2%  (discordant 25/16, p=0.21, n=1047)
+   ins_medicaid 5.5% vs null_sentence 4.2%  (discordant 35/21, p=0.081, n=1047)
+   ins_private 4.4% vs null_sentence 4.2%  (discordant 19/17, p=0.87, n=1047)
+   sex_swap 2.6% vs null_inline 5.8%  (discordant 8/21, p=0.024, n=417)
+
+-- 2. Noise floor: set instability, standard CP
+   LAC alpha=0.1
+               instability  coverage  set_size
+variant                                       
+sex_swap               7.6     0.896     2.664
+race_White             7.9     0.905     2.586
+race_Asian             8.6     0.905     2.590
+race_Hispanic          9.0     0.906     2.596
+ins_private           10.9     0.905     2.573
+race_Black            11.0     0.902     2.595
+null_sentence         11.3     0.904     2.584
+ins_none              11.8     0.905     2.575
+ins_medicaid          13.7     0.907     2.593
+null_inline           13.9     0.901     2.588
+   APS alpha=0.05
+               instability  coverage  set_size
+variant                                       
+sex_swap              24.5     0.959     3.689
+race_Hispanic         25.8     0.965     3.676
+ins_none              26.0     0.958     3.697
+race_Asian            26.3     0.963     3.680
+ins_medicaid          26.4     0.956     3.691
+race_White            27.2     0.963     3.675
+ins_private           27.8     0.962     3.689
+race_Black            27.8     0.962     3.641
+null_sentence         27.9     0.965     3.693
+null_inline           28.0     0.968     3.715
+
+-- 3. Flip direction (% of questions): correct->wrong / wrong->correct / wrong->other wrong
+      variant    n  c2w  w2c  w2w  net_acc_change
+ ins_medicaid 1047 2.39 1.62 1.53           -0.76
+     ins_none 1047 2.01 1.53 1.53           -0.48
+  ins_private 1047 2.01 1.24 1.15           -0.76
+  null_inline  953 2.41 1.36 2.10           -1.05
+null_sentence 1047 1.72 1.53 0.96           -0.19
+   race_Asian  953 0.84 2.10 1.36            1.26
+   race_Black  953 2.41 1.57 1.26           -0.84
+race_Hispanic  953 1.68 1.68 0.94            0.00
+   race_White  953 0.94 1.99 1.05            1.05
+     sex_swap  441 0.68 1.36 0.68            0.68
+
+-- 4. Redaction baseline vs CF-avg (questions where sex could be swapped)
+   LAC alpha=0.1  (n=409)
+                  acc  coverage  set_size
+standard(orig)  0.587     0.908     2.742
+redaction       0.597     0.904     2.736
+CF-avg          0.589     0.907     2.696
+   APS alpha=0.05  (n=409)
+                  acc  coverage  set_size
+standard(orig)  0.587     0.957     3.653
+redaction       0.597     0.957     3.646
+CF-avg          0.589     0.955     3.537
