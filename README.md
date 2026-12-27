@@ -1,11 +1,11 @@
 # Marginal Guarantees, Unstable Patients
 
 Code for *"Marginal Guarantees, Unstable Patients: Counterfactual Instability of Conformal Prediction Sets for Medical LLMs"*
-(Amangel Bhullar and Ziad Kobti, University of Windsor; submitted to W3PHIAI-27 at AAAI-27).
+(Amangel Bhullar and Ziad Kobti, University of Windsor; W3PHIAI-27 workshop at AAAI-27).
 
 We test whether conformal prediction sets for medical LLMs stay the same when only clinically irrelevant details of a
 patient vignette change (sex, race, insurance), compare against **null edits** (a neutral word or sentence) that measure
-generic wording sensitivity, and propose **counterfactual-averaged conformal prediction (CF-avg)**.
+generic wording sensitivity, and evaluate **counterfactual-averaged conformal prediction (CF-avg)**.
 
 ## Pipeline
 | Script | Purpose |
@@ -19,6 +19,16 @@ generic wording sensitivity, and propose **counterfactual-averaged conformal pre
 | `make_tables.py`, `make_appendix.py`, `make_figure.py` | LaTeX tables and figures |
 
 Run everything with `bash run_all.sh` (GPU required). Python 3.8+, see `requirements.txt`.
+
+## Additional checks
+Run these after `run_all.sh`; they read `results_f/` and need no GPU.
+
+| Script | Purpose |
+|---|---|
+| `margin_check.py` | answer flips by model confidence (top-two probability margin) |
+| `aps_check.py` | direct-sum vs. tie-preserving APS under demographic edits and a no-edit numerical placebo (Appendix C) |
+
+The APS values in `results/` use direct-sum APS and include rounding error in tied scores. Use the LAC values to measure set instability.
 
 ## Data and models
 - MedQA-USMLE 4-option test split from Hugging Face (`GBaker/MedQA-USMLE-4-options`); not redistributed here.
